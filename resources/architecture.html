@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>2048 · 数字方块 系统架构图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #faf8ef; font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .stage { width: 1200px; height: 920px; margin: 0 auto; padding: 34px 120px 26px; background: #faf8ef; }
+  h1 { text-align: center; font-size: 32px; color: #776e65; letter-spacing: 2px; margin-bottom: 6px; }
+  .sub { text-align: center; font-size: 17px; color: #a08b74; margin-bottom: 22px; }
+  .layer { border-radius: 14px; padding: 14px 28px 15px; text-align: center; }
+  .layer h2 { font-size: 23px; margin-bottom: 7px; letter-spacing: 1px; }
+  .layer p { font-size: 19px; line-height: 1.45; }
+  .l1 { background: #ede0c8; border: 2px solid #d9c39a; }
+  .l1 h2 { color: #6b5b3e; }
+  .l1 p { color: #776e65; }
+  .l2 { background: #f2b179; border: 2px solid #e09a55; }
+  .l2 h2 { color: #5e3a15; }
+  .l2 p { color: #5e3a15; }
+  .l3 { background: #f59563; border: 2px solid #e07f4e; }
+  .l3 h2, .l3 p { color: #fff; }
+  .l4 { background: #bbada0; border: 2px solid #a08b74; }
+  .l4 h2, .l4 p { color: #fff; }
+  .tag { display: inline-block; background: rgba(255,255,255,0.55); border-radius: 20px; padding: 2px 14px; margin: 0 4px; font-size: 18px; }
+  .l3 .tag, .l4 .tag { background: rgba(255,255,255,0.28); }
+  .flow { display: flex; flex-direction: column; align-items: center; height: 44px; }
+  .shaft { width: 3px; height: 20px; background: #a08b74; }
+  .tiprow { display: flex; align-items: flex-start; }
+  .tip { width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 12px solid #a08b74; }
+  .tiprow span { font-size: 16px; color: #a08b74; margin-left: 10px; line-height: 12px; }
+  .foot { margin-top: 20px; text-align: center; font-size: 18px; color: #a08b74; letter-spacing: 1px; }
+  .foot b { color: #776e65; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <h1>2048 · 数字方块 系统架构图</h1>
+  <div class="sub">单文件 index.html · 四层结构 · 数据自上而下流动</div>
+
+  <div class="layer l1">
+    <h2>用户层（浏览器）</h2>
+    <p><span class="tag">键盘方向键</span><span class="tag">W / A / S / D</span><span class="tag">触屏滑动</span></p>
+  </div>
+
+  <div class="flow"><div class="shaft"></div><div class="tiprow"><div class="tip"></div><span>操作方向</span></div></div>
+
+  <div class="layer l2">
+    <h2>界面层</h2>
+    <p><span class="tag">棋盘渲染</span><span class="tag">分数 / 最高分显示</span><span class="tag">新游戏按钮</span><span class="tag">触屏滑动接收</span></p>
+  </div>
+
+  <div class="flow"><div class="shaft"></div><div class="tiprow"><div class="tip"></div><span>移动方向 / 重画棋盘</span></div></div>
+
+  <div class="layer l3">
+    <h2>游戏逻辑层</h2>
+    <p><span class="tag">移动</span><span class="tag">合并计分</span><span class="tag">随机生成新方块</span><span class="tag">胜负判定</span></p>
+  </div>
+
+  <div class="flow"><div class="shaft"></div><div class="tiprow"><div class="tip"></div><span>最高分同步</span></div></div>
+
+  <div class="layer l4">
+    <h2>状态存储层</h2>
+    <p><span class="tag">localStorage 存最高分</span><span class="tag">键名 game2048-best</span></p>
+  </div>
+
+  <div class="foot"><b>单文件零依赖</b> · HTML + CSS + JavaScript 全内联 · 离线可玩</div>
+</div>
+</body>
+</html>
